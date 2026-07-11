@@ -1,5 +1,5 @@
 - task_id: RTR-0
-  status: active
+  status: released
   owner: codex
   owner_type: agent
   agent_id: codex
@@ -7,4 +7,4 @@
   branch: null
   claimed_at: 2026-07-11T06:16:54.269Z
   lease_until: 2026-07-11T08:16:54.269Z
-  released_at: null
+  released_at: 2026-07-11T06:18:27.901Z
