@@ -1,10 +1,12 @@
 ---
 id: 03-pages-scrolling
-status: ready-for-agent
+status: in-progress
 priority: P1
-owner: claude
+owner: codex
 tags: [architecture, router-refactor, phase-3]
 created_at: 2026-07-11
+owner_type: agent
+agent_id: codex
 ---
 
 # Phase 3 — Pages and scrolling in the router
