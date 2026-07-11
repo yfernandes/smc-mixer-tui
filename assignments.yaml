@@ -29,7 +29,7 @@
   lease_until: 2026-07-11T08:42:14.882Z
   released_at: 2026-07-11T06:52:20.245Z
 - task_id: 03-pages-scrolling
-  status: active
+  status: released
   owner: codex
   owner_type: agent
   agent_id: codex
@@ -37,4 +37,4 @@
   branch: null
   claimed_at: 2026-07-11T06:57:01.268Z
   lease_until: 2026-07-11T08:57:01.268Z
-  released_at: null
+  released_at: 2026-07-11T07:04:17.831Z
