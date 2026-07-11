@@ -18,3 +18,13 @@
   claimed_at: 2026-07-11T06:24:05.656Z
   lease_until: 2026-07-11T08:24:05.656Z
   released_at: 2026-07-11T06:33:34.792Z
+- task_id: 02-state-feedback-pickup-ipc
+  status: active
+  owner: codex
+  owner_type: agent
+  agent_id: codex
+  worktree: null
+  branch: null
+  claimed_at: 2026-07-11T06:42:14.882Z
+  lease_until: 2026-07-11T08:42:14.882Z
+  released_at: null
