@@ -1,10 +1,12 @@
 ---
 id: 01-kernel-exec-backend
-status: ready-for-agent
+status: in-progress
 priority: P1
-owner: claude
+owner: codex
 tags: [architecture, router-refactor, phase-1]
 created_at: 2026-07-11
+owner_type: agent
+agent_id: codex
 ---
 
 # Phase 1 — Kernel skeleton + exec backend end-to-end (Milestone 1)
