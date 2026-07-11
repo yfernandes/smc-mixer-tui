@@ -1,12 +1,13 @@
 ---
 id: 02-state-feedback-pickup-ipc
-status: in-progress
+status: done
 priority: P1
 owner: codex
 tags: [architecture, router-refactor, phase-2]
 created_at: 2026-07-11
 owner_type: agent
 agent_id: codex
+closed_at: 2026-07-11
 ---
 
 # Phase 2 — State, feedback, pickup, generic IPC strips
