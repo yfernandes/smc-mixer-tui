@@ -7,7 +7,7 @@ tags: [architecture, router-refactor, phase-5, high-risk]
 created_at: 2026-07-11
 owner_type: human
 agent_id: null
-closed_at: 2026-07-15
+closed_at: null
 ---
 
 # Phase 5 — Crossfader as backend-owned composite parameter; routing inspector as backend view
@@ -89,3 +89,28 @@ kindBackendViewResp msgKind = "backend_view_resp" // daemon → client: {backend
 1. Standing verification + integration test.
 2. Live crossfade session: play audio through a crossfade channel, sweep knob across full range while listening (plateau audible), retarget branch B to another sink mid-playback, `systemctl --user restart smc-mixer` mid-session and confirm clean rebuild.
 3. Follow the symptom→cause→fix table in `docs/DAEMON_AND_AUDIO.md` as a checklist of regressions to specifically NOT reproduce.
+
+## Reopened — live acceptance failures (2026-07-15)
+
+The ownership refactor and automated tests are substantially implemented, but this issue is **not done**. Repeated live testing exposed failures across the PipeWire/WirePlumber lifecycle that were not covered by the original unit/integration seams:
+
+- **Only headphones initially had audio.** The intended graph and both gain nodes existed, but the audible Zen stream bypassed `smc_firefox_void` and remained connected directly to the default Bluetooth sink. A different idle Zen stream was inside the graph, so the routing inspector looked healthy while the audible tab was uncontrolled.
+- **Gain state was initially misleading.** Gain A/B could show internal 100% while the live gain nodes were missing or had different volumes. The routing view also used the enriched/blacklisted stream list, which hid `smc_*` nodes from live inspection.
+- **Browser multi-stream selection was sticky.** Resolution remained attached to an old/idle tab merely because its node still existed. A simultaneously active matching Zen stream could bypass the graph. Matching application streams need device-owned graph membership rather than single ephemeral-stream ownership.
+- **WirePlumber target metadata was written with the wrong identity.** `target.object` was temporarily set from PipeWire `object.id` (for example `122`) rather than `object.serial` (for example `1854155`). WirePlumber later cleared/restored the target to `-1`, moving Zen back to the headphones and making the TUI assignment blink. The live experiment showed that a correct `Spa:Id` serial plus the explicit sink-input move remains stable through the delayed restore window.
+- **WirePlumber restart invalidated daemon graph state.** WirePlumber crashed in the Bluetooth LDAC encoder during testing. Its restart destroyed module-backed crossfader nodes while the daemon retained stale module IDs. The backend needs to detect missing void/gain nodes and rebuild rather than trust cached graph state.
+- **The router page/control path was initially confused with routing failure.** The applications page must own strip 3 before knob events reach `crossfade`. Live instrumentation proved the knob and router eventually worked (gain B changed), but only after separating this from the stream-routing failure.
+- **The TUI continuously blinked.** First it repainted at 20 Hz because the PipeWire watcher published full target snapshots every 50 ms. After removing that path, it still blinked at the two-second reconciliation cadence because unchanged target snapshots were republished and rule targets came from nondeterministic map iteration. Deterministic ordering and unchanged-snapshot suppression have been attempted, but require fresh live confirmation.
+- **Track changes interrupt the crossfader.** On browser track/stream replacement, control can stop until reconciliation attaches the replacement stream. The reconciliation interval has been reduced from two seconds to 500 ms and multi-stream attachment logic added, but seamless track-change behavior has not passed live acceptance.
+- **Daemon process hygiene complicated validation.** An orphaned `smc-mixerd` repeatedly held the singleton lock while systemd units exited successfully, causing installed fixes not to run. Every live gate must verify both `systemctl --user is-active smc-mixer` and exactly one managed `smc-mixerd` process.
+
+### Current live acceptance still required
+
+- No visible TUI blinking while the applications/router page is idle or while turning the knob.
+- Audible full sweep: left only A, center both full, right only B, including the Ryzen speaker branch.
+- Change tracks/tabs repeatedly and confirm the new audible stream stays in `smc_firefox_void`, retains the crossfade value, and never falls back to headphones.
+- Restart `smc-mixer.service` and WirePlumber independently with active playback; confirm automatic graph rebuild and stable serial-based `target.object` metadata.
+- Retarget branch B mid-playback and confirm uninterrupted audio.
+- Re-run `make test-pipewire-integration` in an isolated live graph; the system daemon can otherwise contaminate its synthetic sinks through flat-volume behavior.
+
+Do not close this issue again based only on Go tests, graph inventory, or a briefly successful manual move. The complete live sequence above must pass without recovery steps.
