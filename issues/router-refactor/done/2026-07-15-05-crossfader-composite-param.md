@@ -1,6 +1,6 @@
 ---
 id: 05-crossfader-composite-param
-status: in-progress
+status: done
 priority: P1
 owner: codex
 tags: [architecture, router-refactor, phase-5, high-risk]
