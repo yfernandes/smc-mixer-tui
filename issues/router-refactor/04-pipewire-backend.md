@@ -1,12 +1,12 @@
 ---
 id: 04-pipewire-backend
-status: in-progress
+status: open
 priority: P1
-owner: codex
+owner: human
 tags: [architecture, router-refactor, phase-4, high-risk]
 created_at: 2026-07-11
-owner_type: agent
-agent_id: codex
+owner_type: human
+agent_id: null
 ---
 
 # Phase 4 — PipeWire backend: volume/mute/solo; simple pages migrate
