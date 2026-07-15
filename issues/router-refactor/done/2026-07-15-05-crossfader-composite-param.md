@@ -1,12 +1,12 @@
 ---
 id: 05-crossfader-composite-param
-status: in-progress
+status: open
 priority: P1
-owner: codex
+owner: human
 tags: [architecture, router-refactor, phase-5, high-risk]
 created_at: 2026-07-11
-owner_type: agent
-agent_id: codex
+owner_type: human
+agent_id: null
 closed_at: 2026-07-15
 ---
 
