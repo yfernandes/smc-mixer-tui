@@ -49,7 +49,7 @@
   lease_until: 2026-07-16T00:34:35.385Z
   released_at: 2026-07-15T20:45:17.967Z
 - task_id: 05-crossfader-composite-param
-  status: active
+  status: released
   owner: codex
   owner_type: agent
   agent_id: codex
@@ -57,4 +57,4 @@
   branch: null
   claimed_at: 2026-07-15T21:14:16.356Z
   lease_until: 2026-07-15T23:14:16.356Z
-  released_at: null
+  released_at: 2026-07-15T21:27:00.858Z

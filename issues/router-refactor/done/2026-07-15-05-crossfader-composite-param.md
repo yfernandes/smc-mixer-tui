@@ -1,12 +1,13 @@
 ---
 id: 05-crossfader-composite-param
-status: in-progress
+status: done
 priority: P1
 owner: codex
 tags: [architecture, router-refactor, phase-5, high-risk]
 created_at: 2026-07-11
 owner_type: agent
 agent_id: codex
+closed_at: 2026-07-15
 ---
 
 # Phase 5 — Crossfader as backend-owned composite parameter; routing inspector as backend view
