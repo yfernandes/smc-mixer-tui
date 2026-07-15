@@ -1,12 +1,13 @@
 ---
 id: 04-pipewire-backend
-status: open
+status: done
 priority: P1
 owner: human
 tags: [architecture, router-refactor, phase-4, high-risk]
 created_at: 2026-07-11
 owner_type: human
 agent_id: null
+closed_at: 2026-07-15
 ---
 
 # Phase 4 — PipeWire backend: volume/mute/solo; simple pages migrate
