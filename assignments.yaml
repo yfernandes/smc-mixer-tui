@@ -38,3 +38,13 @@
   claimed_at: 2026-07-11T06:57:01.268Z
   lease_until: 2026-07-11T08:57:01.268Z
   released_at: 2026-07-11T07:04:17.831Z
+- task_id: 04-pipewire-backend
+  status: active
+  owner: codex
+  owner_type: agent
+  agent_id: codex
+  worktree: null
+  branch: null
+  claimed_at: 2026-07-15T20:34:35.385Z
+  lease_until: 2026-07-16T00:34:35.385Z
+  released_at: null
